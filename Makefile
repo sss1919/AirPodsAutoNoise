@@ -11,6 +11,18 @@ ARCHS = arm64 arm64e
 endif
 INSTALL_TARGET_PROCESSES = SpringBoard
 
+# RootHide scheme only exists in the roothide/theos fork. If the current
+# THEOS is upstream (e.g. CI cloned theos/theos), bootstrap the fork so
+# `make package THEOS_PACKAGE_SCHEME=roothide` still works.
+ifeq ($(THEOS_PACKAGE_SCHEME),roothide)
+ifeq ($(wildcard $(THEOS)/vendor/mod/roothide),)
+ROOTHIDE_THEOS := /tmp/roothide-theos
+$(shell test -d $(ROOTHIDE_THEOS)/vendor/mod/roothide || git clone --recursive --depth 1 https://github.com/roothide/theos.git $(ROOTHIDE_THEOS) >/dev/null 2>&1)
+THEOS := $(ROOTHIDE_THEOS)
+export THEOS
+endif
+endif
+
 include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = AirPodsAutoNoise
