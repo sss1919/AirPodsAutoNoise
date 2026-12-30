@@ -1,10 +1,9 @@
-Package: com.ayao.airpodsautonoise
+Package: ayao.airpodsautonoise
 Name: AirPodsAutoNoise
-Depends: mobilesubstrate, preferenceloader
-Version: 1.0.0
-Architecture: iphoneos-arm64e
-Description: AirPods Pro 系列自动降噪稳定版。仅注入 SpringBoard，识别支持降噪/通透的 AirPods 后自动切主动降噪；播放停止回通透仅在信号可靠时触发。
+Description: AirPods 自动听力模式：播放时切降噪/自适应，暂停后切通透。尊重手动切换，支持连接行为与延迟设置。仅注入 SpringBoard。
 Maintainer: ayao
 Author: ayao
 Section: Tweaks
-Depiction: https://ayao.dev/depictions/airpodsautonoise
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Architecture: iphoneos-arm
+Version: 1.1.0
