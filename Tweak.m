@@ -567,7 +567,10 @@ static void AANHandlePlayback(AANPlayback playback, NSString *reason) {
         gManualOverrideUntil = 0;
         gLastAppliedMode = nil;
     }
-    AANSchedule(1.5 + gPrefs.pauseDelay, generation, ^{
+    // 0.5s is enough to ride out a track-change blip (the re-check and
+    // transition check below catch the rest); 1.0.0's longer confirmation
+    // made pause -> transparency feel laggy.
+    AANSchedule(0.5 + gPrefs.pauseDelay, generation, ^{
         AANQueryPlayback(generation, ^(AANPlayback now) {
             if (now != AANPlaybackStopped) {
                 if (now == AANPlaybackPlaying) AANHandlePlayback(now, @"stop-recheck");
@@ -582,7 +585,7 @@ static void AANHandlePlayback(AANPlayback playback, NSString *reason) {
                 if (!likelyTransition) { applyPause(); return; }
                 gStopDeferUsed = YES;
                 AANLog(YES, @"deferring pause behavior: likely track transition");
-                AANSchedule(2.5, generation, ^{
+                AANSchedule(1.2, generation, ^{
                     AANQueryPlayback(generation, ^(AANPlayback later) {
                         if (later == AANPlaybackStopped) applyPause();
                         else if (later == AANPlaybackPlaying) {
